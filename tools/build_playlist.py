@@ -22,6 +22,10 @@ network where the primary endpoints are blocked.  Automated refreshes (for
 example a GitHub Actions workflow for the public channels repo) should run
 without --allow-mirrors.
 
+Pass --strict-sources to abort with a non-zero exit status when any upstream
+source cannot be fetched or parsed; in that case no playlist is written, so a
+partial outage cannot replace a complete snapshot.
+
 Only Python 3.9 and the standard library are required.
 """
 
@@ -768,6 +772,12 @@ def main(argv=None):
         help="fall back to public GitHub mirrors when a primary source fails; "
         "off by default so automated refreshes only trust the primary URLs",
     )
+    parser.add_argument(
+        "--strict-sources",
+        action="store_true",
+        help="fail with a non-zero exit status when any upstream source cannot "
+        "be fetched or parsed; no playlist is written in that case",
+    )
     args = parser.parse_args(argv)
 
     preserved_path = args.preserve
@@ -782,6 +792,9 @@ def main(argv=None):
     for source_key, url in SOURCES:
         try:
             text = fetch(url, allow_mirrors=args.allow_mirrors)
+            entries = parse_m3u(text)
+            if not entries:
+                raise ValueError("playlist contains no channel entries")
         except Exception as exc:
             skipped.append(source_key)
             print(
@@ -789,9 +802,16 @@ def main(argv=None):
                 file=sys.stderr,
             )
             continue
-        entries = parse_m3u(text)
         print("source {}: {} entries".format(source_key, len(entries)))
         sources_entries.append((source_key, entries))
+
+    if args.strict_sources and skipped:
+        print(
+            "error: source(s) failed: {}; refusing to write a partial "
+            "playlist".format(", ".join(skipped)),
+            file=sys.stderr,
+        )
+        return 1
 
     channels = assign_numbers(build_channels(sources_entries), preserved)
     try:

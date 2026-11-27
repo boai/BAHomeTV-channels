@@ -1,8 +1,9 @@
 # BAHomeTV-channels
 
-[BAHomeTV](https://github.com/boai/BAHomeTV) 的公开频道数据仓库。只存放聚合后的
-`channels.json` 和生成脚本，供应用匿名拉取；**不包含应用源码、安装包或任何密钥**。
-主代码仓库为私有仓库。
+BAHomeTV 的公开频道数据仓库。只存放聚合后的频道数据 `channels.json`、生成脚本、
+自动更新工作流以及说明/许可文件，供应用匿名拉取；**不包含应用源码、安装包或任何密钥**。
+
+主代码仓库为私有仓库（匿名访问返回 404），本仓库不提供应用下载。
 
 ## 数据地址
 
@@ -16,7 +17,7 @@
 ```json
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T02:47:36Z",
+  "updatedAt": "2026-11-27T05:11:04Z",
   "channels": [
     {
       "id": "cctv-1",
@@ -35,15 +36,18 @@
 - `group` 取值：`央视`、`卫视`、`地方台`；`region` 仅地方台使用。
 - 每个频道最多保留 5 条公开源，播放失败时应用会自动切换下一条。
 - 频道号唯一且稳定；周更时按 `id` 保留已有频道号。
+- 上方 `updatedAt` 为撰写时的示例值，实际以文件内容为准。
 
 ## 更新机制
 
 GitHub Actions 每周自动重新聚合公开源并提交（每周日 03:00 UTC，即北京时间
 11:00），也可在 Actions 页面手动触发 `update-channels` 工作流：
 
-1. 运行 `python3 tools/build_playlist.py --output channels.json --preserve channels.json`
-2. 数据无变化时不写文件、不提交，避免空提交
-3. 有变化时以 `github-actions[bot]` 身份提交并推送
+1. 以 `--strict-sources` 运行 `python3 tools/build_playlist.py --output channels.json --preserve channels.json`；
+   任一上游抓取或解析失败即失败退出，不写文件
+2. 提交前校验快照规模：频道数下降超过 10% 或源总数下降超过 20% 时失败，不提交
+3. 数据无变化时不写文件、不提交，避免空提交
+4. 有变化时以 `github-actions[bot]` 身份提交（`chore: 更新频道数据`）并推送
 
 ## 本地生成
 
@@ -63,6 +67,8 @@ python3 tools/build_playlist.py --output channels.json --preserve channels.json
 - [vbskycn/iptv](https://github.com/vbskycn/iptv)
 - [Kimentanm/aptv](https://github.com/Kimentanm/aptv)
 - [iptv-org/iptv](https://github.com/iptv-org/iptv)
+
+各上游项目的许可（SPDX）与数据字段说明见 [NOTICE](NOTICE)。
 
 ## 免责声明
 

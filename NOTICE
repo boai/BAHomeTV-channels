@@ -8,21 +8,31 @@ BAHomeTV-channels NOTICE
 ----------------
 tools/build_playlist.py 采用 MIT 许可证，见本仓库 LICENSE 文件。
 
-二、数据来源与致谢
-------------------
+二、数据来源、致谢与上游许可
+----------------------------
 channels.json 中的频道名称与播放地址来自以下公开项目（按脚本中的抓取顺序）：
 
-- Guovin/iptv-api      https://github.com/Guovin/iptv-api
-- fanmingming/live     https://github.com/fanmingming/live
-- vbskycn/iptv         https://github.com/vbskycn/iptv
-- Kimentanm/aptv       https://github.com/Kimentanm/aptv
-- iptv-org/iptv        https://github.com/iptv-org/iptv
+- Guovin/iptv-api      https://github.com/Guovin/iptv-api      AGPL-3.0
+- fanmingming/live     https://github.com/fanmingming/live     GPL-3.0
+- vbskycn/iptv         https://github.com/vbskycn/iptv         GPL-3.0
+- Kimentanm/aptv       https://github.com/Kimentanm/aptv       未声明许可证
+- iptv-org/iptv        https://github.com/iptv-org/iptv        Unlicense
+
+以上许可标识依据各上游项目仓库截至 2026-11-27 的声明整理，仅供参考；
+如与上游仓库最新说明不一致，以各上游仓库为准。
 
 生成脚本仅提取频道名称、分组与公开播放地址，不复制上游项目的源代码。
 上游频道数据、频道名称及相关权利归各自项目与权利人所有，请遵循各上游仓库
 的许可条款与使用说明。
 
-三、数据性质与免责声明
+三、数据字段说明
+----------------
+channels.json 中每个频道包含若干公开源，字段 `url`、`ua`、`headers` 为上游公开
+播放列表中的播放地址、User-Agent 与请求头（如 Referer）；`url` 查询串中可能包含
+上游写入的签名/鉴权播放参数。这些内容均来自上游公开数据，不是本仓库或 BAHomeTV
+应用的凭据、密钥或用户数据；本仓库不额外收集、存储或转发任何用户信息。
+
+四、数据性质与免责声明
 ----------------------
 - 本仓库中的数据是第三方公开提供的流媒体地址（URL），本仓库不托管、不制作、
   不转播、不存储任何视频内容。
@@ -32,7 +42,7 @@ channels.json 中的频道名称与播放地址来自以下公开项目（按脚
 - 请优先使用持牌 IPTV、有线电视等合法来源。使用本数据产生的任何后果由使用者
   自行承担。
 
-四、联系与移除
+五、联系与移除
 --------------
 如认为本仓库中的某项数据侵犯了您的权利，请在本仓库提交 Issue 说明具体条目，
 维护者会尽快核实并移除相关内容。

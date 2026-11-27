@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-channels
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -19,16 +23,51 @@ jobs:
           python-version: "3.11"
 
       - name: Rebuild channel playlist
-        run: python3 tools/build_playlist.py --output channels.json --preserve channels.json
+        run: >-
+          python3 tools/build_playlist.py
+          --output channels.json
+          --preserve channels.json
+          --strict-sources
+
+      - name: Check snapshot size
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          import sys
+
+          with open("channels.json", encoding="utf-8") as handle:
+              new = json.load(handle)
+          old = json.loads(
+              subprocess.check_output(
+                  ["git", "show", "HEAD:channels.json"], text=True
+              )
+          )
+
+          old_channels = len(old["channels"])
+          new_channels = len(new["channels"])
+          old_sources = sum(len(c.get("sources") or []) for c in old["channels"])
+          new_sources = sum(len(c.get("sources") or []) for c in new["channels"])
+          print(
+              "channels {} -> {}, sources {} -> {}".format(
+                  old_channels, new_channels, old_sources, new_sources
+              )
+          )
+
+          if new_channels < old_channels * 0.9:
+              sys.exit("channel count dropped more than 10%")
+          if new_sources < old_sources * 0.8:
+              sys.exit("source count dropped more than 20%")
+          PY
 
       - name: Commit changes
         run: |
-          if git diff --quiet -- channels.json; then
+          if [ -z "$(git status --porcelain -- channels.json)" ]; then
             echo "no changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add channels.json
-          git commit -m "chore: update channels"
+          git commit -m "chore: 更新频道数据"
           git push
