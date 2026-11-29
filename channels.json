@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T05:11:04Z",
+  "updatedAt": "2026-11-29T11:36:43Z",
   "channels": [
     {
       "id": "cctv-1",
@@ -566,17 +566,17 @@
           "headers": {}
         },
         {
+          "url": "https://live.264788.xyz/channel/cctv17?streamid=f9c36f1e95b5b35eac89cc89583e7c0a&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+          "ua": "",
+          "headers": {}
+        },
+        {
           "url": "http://101.35.240.114:88/live.php?id=CCTV17",
           "ua": "AptvPlayer-UA",
           "headers": {}
         },
         {
           "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
-          "ua": "",
-          "headers": {}
-        },
-        {
-          "url": "https://live.264788.xyz/channel/cctv17?streamid=f9c36f1e95b5b35eac89cc89583e7c0a&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
           "ua": "",
           "headers": {}
         }
@@ -634,7 +634,7 @@
           "headers": {}
         },
         {
-          "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
+          "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
           "ua": "",
           "headers": {}
         },
@@ -646,7 +646,7 @@
           }
         },
         {
-          "url": "http://jxcbn.ws-cdn.gitv.tv/hls/HUNANHD/index.m3u8?gMac=unknown&livodToken=d70b57aaeb691e28be8f737e9f9efa413979b27dfc97da8bc6b321c828e47010_1720508965_604800&fromCDN=ws",
+          "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
           "ua": "",
           "headers": {}
         }
@@ -670,7 +670,7 @@
           "headers": {}
         },
         {
-          "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+          "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?",
           "ua": "",
           "headers": {}
         },
@@ -1148,17 +1148,17 @@
           "headers": {}
         },
         {
-          "url": "https://idclive.hljtv.com:4430/live/hljws_own.m3u8",
-          "ua": "",
-          "headers": {}
-        },
-        {
           "url": "http://101.35.240.114:88/live.php?id=黑龙江卫视",
           "ua": "AptvPlayer-UA",
           "headers": {}
         },
         {
           "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hljwshd",
+          "ua": "",
+          "headers": {}
+        },
+        {
+          "url": "http://jxcbn.ws-cdn.gitv.tv/hls/HEILJHD/index.m3u8?gMac=unknown&livodToken=64cde00fa51eb520daec6aa6c1e3e90225906560d67b2607381a34d4431ebcc6_1720508553_604800&fromCDN=ws",
           "ua": "",
           "headers": {}
         }
@@ -1250,17 +1250,17 @@
           "headers": {}
         },
         {
+          "url": "http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0",
+          "ua": "",
+          "headers": {}
+        },
+        {
           "url": "http://101.35.240.114:88/live.php?id=江西卫视",
           "ua": "AptvPlayer-UA",
           "headers": {}
         },
         {
           "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd",
-          "ua": "",
-          "headers": {}
-        },
-        {
-          "url": "http://jxcbn.ws-cdn.gitv.tv/hls/JXWSHD/index.m3u8?gMac=unknown&livodToken=84e38030fc4f1248603777a24ade5ab82ef30103522330bb3444634a1b66307f_1720509019_604800&fromCDN=ws",
           "ua": "",
           "headers": {}
         }
